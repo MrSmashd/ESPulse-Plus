@@ -1,0 +1,81 @@
+# ESPulse - Konfigurationsdatei
+# Format der Konfigurationsdatei: ueber die Weboberflaeche (/config -> Wartung -> Importieren)
+# oder die Konsole (Taste w, Ende mit ".") in den Speicher des Boards schreiben.
+# Nur Zeilen, die hier stehen, ueberschreiben die Werte aus dem Programmcode.
+# Kommentare beginnen mit # oder ;
+
+# Fahrzeugprofil beim Start (Name oder Nummer): 1 = CUPRA BORN, 2 = VW ID.3, 3 = VOLVO EX30, 4 = TESLA M3
+# Die BOOT-Taste schaltet im Betrieb weiter, beim naechsten Start gilt wieder dieser Eintrag.
+profile=CUPRA BORN
+
+# Anzeigesprache: de oder en (weitere Sprachen: siehe lang.h)
+language=de
+
+# WLAN fuer den Zeitabgleich (nur 2,4 GHz)
+# Netz 1 wird zuerst versucht, Netz 2 nur, wenn Netz 1 nicht erreicht wird
+wifi_ssid=MeinHotspot
+wifi_pass=MeinPasswort
+wifi_ssid2=ZweitesNetz
+wifi_pass2=ZweitesPasswort
+
+# WLAN-Verbindung dauerhaft halten (1, Standard) oder nur kurz fuer den Zeitabgleich verbinden (0)
+wifi_keep=1
+
+# Eigener Access Point zusaetzlich zur Verbindung als Client (Modus AP+STA). 0 = aus (Standard), 1 = ein
+# Der ESP verbindet sich weiter als Client mit Netz 1/2 (Zeitabgleich) und betreibt gleichzeitig ein eigenes WLAN.
+# ap_pass: leer = offenes Netz, sonst 8 bis 63 Zeichen. ap_channel 1..13 (waehrend die Station verbunden ist, gilt deren Kanal).
+# Achtung: Ein dauerhaft laufender AP teilt sich die Funkeinheit mit Bluetooth (OBD-Adapter) und kann dessen Verbindung verlangsamen.
+ap_enable=0
+ap_fallback_tries=3
+ap_ssid=ESPulse
+ap_pass=espulse1234
+ap_channel=1
+
+# OBD2-Adapter: kommagetrennte Teile des Bluetooth-Namens (der erste passende Eintrag hat Vorrang).
+# Veepeak OBDCheck BLE meldet sich als "VEEPEAK" oder "VEEPEAK-xxxxxxxx".
+obd_name=VEEPEAK,OBD,ELM327,VLINK
+# Optional: feste MAC-Adresse des Adapters (kleingeschrieben, mit Doppelpunkten). Dann wird der Name ignoriert.
+#obd_mac=aa:bb:cc:dd:ee:ff
+
+# Fahrzeug: nutzbare Akkukapazitaet in kWh und Verbrauch (kWh/100 km) fuer die Reichweitenschaetzung.
+# Cupra Born: 58 oder 77 kWh. Ohne Angabe gilt der Wert aus dem Fahrzeugprofil (58 kWh, 16,5 kWh/100 km).
+#battery_kwh=77
+#consumption_kwh100=16.5
+
+# Reichweite = Restenergie / Durchschnittsverbrauch, beides direkt aus dem Fahrzeug (UDS, Batteriesteuergeraet).
+# DID, Faktor und Offset muessen zum Fahrzeug passen (Werte unten sind nur ein Muster, NICHT verifiziert).
+# Rohwert (len Byte, Hochbyte zuerst) * scale + offset -> kWh bzw. kWh/100 km.
+# Ohne DID: Restenergie = SOC x battery_kwh, Verbrauch = consumption_kwh100 (Ersatzberechnung).
+#energy_did=22XXXX
+#energy_scale=0.001
+#energy_offset=0
+#energy_len=2
+#energy_hdr=17FC007B
+#energy_rx=17FE007B
+#cons_did=22XXXX
+#cons_scale=0.1
+#cons_offset=0
+#cons_len=2
+
+# Kilometerstand (Gesamtkilometer) unter dem Tacho. Der Volvo EX30 liefert ihn im Profil (22DD01, BECM).
+# Fuer andere Fahrzeuge die DID hier eintragen (nur wirksam, wenn das Profil keine eigene hat):
+#odo_did=22XXXX
+#odo_scale=1
+#odo_offset=0
+#odo_len=3
+#odo_hdr=17FC007B
+#odo_rx=17FE007B
+
+# Zeitserver und Zeitzone (POSIX-Format, Standard: Mitteleuropa mit Sommerzeit)
+ntp_server=ptbtime1.ptb.de
+timezone=CET-1CEST,M3.5.0,M10.5.0/3
+
+# Demo beim Start: Dauer des Durchlaufs in Millisekunden (0 = keine Demo)
+# und hoechste Geschwindigkeit, die die Demo anzeigt (10 bis 220 km/h)
+demo_duration_ms=4500
+demo_max_kmh=220
+
+# Firmware-Update ueber WLAN (OTA): 0 = aus (Standard), 1 = ein. Benutzer: admin. ota_pass mindestens 4 Zeichen (ohne Passwort bleibt OTA gesperrt).
+# Aufruf im Browser: http://192.168.4.1/update (ueber den eigenen Access Point, ap_enable=1). Gesperrt, solange das Fahrzeug faehrt.
+ota_enable=0
+ota_pass=
