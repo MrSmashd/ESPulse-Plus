@@ -1,4 +1,4 @@
-# ESPulse
+# ESPulse-Plus
 
 Tacho-Ersatz für E-Autos auf dem **Waveshare ESP32-S3-Touch-LCD-3.49** (AXS15231B, 640×172, QSPI).
 Die Fahrzeugdaten kommen über einen **BLE-OBD2-Adapter** (ELM327-Protokoll, z. B. Veepeak OBDCheck BLE).
@@ -8,7 +8,7 @@ Unterstützte Fahrzeugprofile: Cupra Born, VW ID.3, Volvo EX30, Tesla Model 3 (P
 ## Projektaufbau
 
 ```
-ESPulse/
+ESPulse-Plus/
 ├── platformio.ini          PlatformIO-Konfiguration (Board, Bibliotheken)
 ├── OBD_Dashboard/          Sketch-Ordner (auch direkt in der Arduino IDE öffnbar)
 │   ├── OBD_Dashboard.ino   Hauptprogramm
